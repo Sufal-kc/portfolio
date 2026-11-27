@@ -206,6 +206,36 @@ if (themeToggle) {
 }
 
 // ==========================================
+// 6b. PAGE GRID BACKGROUND (shape-grid.js)
+// ==========================================
+// Colors follow the light/dark theme. Change shape, cellSize, speed, etc. here.
+const GRID_COLORS = {
+    dark:  { lineColor: '#262626', hoverColor: '#ffffff' },
+    light: { lineColor: '#e4e4e7', hoverColor: '#111113' }
+};
+
+const currentTheme = () =>
+    document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+const bgGrid = window.ShapeGrid?.mount(document.getElementById('bg-grid'), {
+    shape: 'square',
+    cellSize: 40,
+    direction: 'diagonal',
+    speed: 0.5,
+    radius: 1.5,
+    fillOpacity: 0.15,
+    glow: 0.35,
+    fade: 0.35, // soft fade at the screen edges (0 = none, 1 = strong)
+    ...GRID_COLORS[currentTheme()]
+});
+
+if (bgGrid) {
+    // Re-color the grid whenever the theme switch changes data-theme
+    new MutationObserver(() => bgGrid.update(GRID_COLORS[currentTheme()]))
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
+
+// ==========================================
 // 7. MEDIUM ARTICLES FETCHER
 // ==========================================
 const MEDIUM_PROFILE = 'https://medium.com/@kcsufal1';
